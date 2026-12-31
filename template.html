@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title></title>
+<meta name="theme-color" content="#171411">
+<link rel="icon" type="image/svg+xml" href="assets/seal.svg">
+<link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#story" data-t="skip"></a>
+<header id="head">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="한유담 Hanyudam"><span class="roof"><img width="642" height="447" src="assets/mark.svg" alt=""></span><span class="wordmark">HANYUDAM<small>SEOCHON</small></span></a>
+    <nav id="links" data-label="navigation"><a href="#story" data-t="storyNav">한유담</a><a href="#space" data-t="spaceNav">공간</a><a href="#time" data-t="timeNav">머무는 시간</a><a href="#walk" data-t="walkNav">서촌 산책</a><a href="#stay" data-t="quick"></a></nav>
+    <div class="utilities"><a class="mobile-info" href="#stay" data-t="quick"></a>
+      <div class="languages"><button id="lang" aria-controls="languages" aria-expanded="false" data-label="language"><i data-icon="globe"></i><span id="locale">KO</span><i data-icon="down"></i></button><div hidden id="languages"></div></div>
+      <a data-stay-link class="outline" target="_blank" rel="noopener noreferrer" href="https://www.airbnb.co.kr/rooms/1838305342384860530"><span data-t="book">예약하기</span><i data-icon="calendar"></i></a>
+      <button id="mob" aria-expanded="false" aria-controls="links" data-label="menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main id="main"><div id="fallback-langs" class="fallback"></div>
+<section id="home" aria-labelledby="title">
+  <div class="slides"><picture><source media="(max-aspect-ratio: 3/5)" srcset="assets/night-phone-m.webp"><img class="active slide" src="assets/night.webp" srcset="assets/night-s.webp 1440w, assets/night.webp 2200w" sizes="(max-aspect-ratio:3/2) 150svh, 100vw" fetchpriority="high" alt="밤의 마당"></picture></div>
+  <div class="lockup">
+    <h1 id="title" lang="ko" aria-label="한유담 Hanyudam"><span>한</span><span>유</span><span>담</span>
+      <svg class="seal" viewBox="0 0 26 42" aria-hidden="true">
+        <path fill="#b53420" stroke="none" d="M1 1 24 .5 25 2v38l-1 1-22 .5L.8 40z"/>
+        <g fill="none" stroke="#fffaf1" stroke-width="1.65" stroke-linejoin="miter" stroke-linecap="square">
+          <path d="M9 5.4Q9 13 4.7 17.5M8.7 9.5l4.9 7.4M14 10.5h5.2M19.4 5v13"/>
+          <path d="M10 22h6m-10.4 3H20M12.8 25Q11 28 6 29M12.8 25q2 3 7 4M13 29v3m-8 0h16M7.4 34.6v2.7h12"/>
+        </g>
+      </svg>
+    </h1>
+    <p data-t="tagline"></p><span class="capacity" data-t="capacity"></span>
+  </div>
+  <div class="control"><div id="tracks" role="group" data-label="light"><button data-slide="1" aria-pressed="false"><i data-icon="day"></i><span data-t="dayLabel">낮</span></button><b></b><button data-slide="0" aria-pressed="true"><i data-icon="night"></i><span data-t="nightLabel">밤</span></button></div></div>
+  <a class="scroll" href="#story" data-label="skip"><i data-icon="down"></i></a>
+  <button class="all" data-gallery><i data-icon="grid"></i><span data-t="gallery">사진 모아보기</span></button>
+</section>
+<section class="wrap" id="story" tabindex="-1">
+ <button class="photo dayroom" data-photo="sun"><img data-load="assets/sun.webp" data-alt="sun" alt="" loading="lazy"></button>
+ <div class="introduction"><h2 data-t="introTitle"></h2>
+ <p data-t="introA"></p><p data-t="introB"></p>
+ <a class="text-link" href="#stay" data-t="reserve"></a></div>
+ <button class="photo teaview" data-photo="teaview"><img data-load="assets/teaview.webp" data-alt="teaview" alt="" loading="lazy"></button>
+</section>
+<section class="wrap ruled" id="space">
+  <div class="spacehead"><h2 data-t="spaceTitle"></h2><button data-gallery><i data-icon="grid"></i><span data-t="gallery"></span></button></div>
+  <p class="sleeping" data-t="sleeping"></p>
+  <div class="fallback" id="static-rooms"></div>
+  <div class="explore">
+  <div id="rooms" role="group" aria-label="Rooms"></div>
+  <div class="stage">
+  <button class="scene photo" id="zoom" data-label="expand"><img id="big" loading="lazy" data-load="assets/twin.webp" data-alt="twin" alt=""><span><i data-icon="expand"></i></span><small id="number" aria-hidden="true"></small></button>
+  <div class="roomfoot"><p id="caption" aria-live="polite"></p><div id="thumbs" role="group" data-label="gallery"></div><span class="sr" id="shotStatus" aria-live="polite" aria-atomic="true"></span></div>
+  </div></div>
+</section>
+<section class="wrap" id="time">
+ <div class="bathcopy"><h2 data-t="bathTitle"></h2><p data-t="bathText"></p></div>
+ <button class="photo bathwide" data-photo="bath"><img data-load="assets/bath.webp" data-alt="bath" alt="" loading="lazy"></button>
+ <button class="photo gardenwindow" data-photo="stoneview"><img data-load="assets/stoneview.webp" data-alt="stoneview" alt="" loading="lazy"></button>
+</section>
+<section id="pond" class="water" aria-labelledby="pondTitle">
+  <div class="water-text"><h2 id="pondTitle" data-t="pondTitle"></h2><p id="pondNote" data-t="pondDesc"></p></div>
+  <div class="water-view">
+    <img data-load="assets/pond.webp" data-alt="pond" alt="">
+    <img class="water-day" data-load="assets/garden.webp" data-alt="garden" alt="">
+    <span class="sun-label" data-t="dayLabel"></span><span class="moon-label" data-t="nightLabel"></span>
+    <span class="divide" aria-hidden="true"><span><i data-icon="prev"></i><i data-icon="next"></i></span></span>
+    <input type="range" id="compare" min="0" max="100" value="48" data-label="reveal" aria-describedby="pondNote">
+  </div>
+</section>
+<section class="wrap" id="walk">
+ <div class="arrival-photos">
+  <button class="photo sign" data-photo="welcome"><img data-load="assets/welcome.webp" data-alt="welcome" alt="" loading="lazy"></button>
+  <button class="photo gate" data-photo="lane"><img data-load="assets/lane.webp" data-alt="lane" alt="" loading="lazy"></button>
+ </div>
+ <div class="approach">
+  <h2 data-t="walkTitle"></h2>
+  <address data-t="address"></address>
+  <p data-t="taxi"></p>
+  <p data-t="walkBody"></p>
+ </div>
+</section>
+<section class="wrap ruled" id="stay">
+ <div class="stayblock"><div class="stayhead">
+  <h2 data-t="reserve"></h2>
+  <div class="timing"><span><span data-t="checkIn"></span> <time>15:00</time></span><span><span data-t="checkOut"></span> <time>11:00</time></span></div>
+  <p data-t="shortStay"></p>
+ </div>
+ <div class="reserve-links"><p data-t="host"></p><a data-stay-link class="outline" target="_blank" rel="noopener noreferrer" href="https://www.airbnb.co.kr/rooms/1838305342384860530"><i data-icon="calendar"></i><span data-t="airbnb"></span></a></div>
+</div>
+ <dl id="guide"></dl>
+</section>
+<div id="end"><button class="photo" data-photo="dusk"><img data-load="assets/dusk.webp" data-alt="dusk" alt="" loading="lazy"></button></div>
+</main>
+<footer id="footer"><a href="#home"><img src="assets/mark.svg" alt="HANYUDAM SEOCHON" width="104" height="72"></a><div><a class="social" href="https://www.instagram.com/hanyudam_seochon/" target="_blank" rel="noopener noreferrer" lang="en">Instagram · @hanyudam_seochon</a><div id="footlangs"></div><small data-t="license"></small></div><a href="#home" data-t="top"></a></footer>
+<dialog id="gallery" class="dark" aria-labelledby="galleryTitle"><div class="ghead"><h2 id="galleryTitle" data-t="gallery"></h2><a data-stay-link class="outline" target="_blank" rel="noopener noreferrer" href="https://www.airbnb.co.kr/rooms/1838305342384860530"><span data-t="book">예약하기</span><i data-icon="calendar"></i></a><button class="close" data-close data-label="close"><i data-icon="close"></i></button></div><div id="grid"></div></dialog>
+<dialog id="viewer" class="dark" data-label="galleryView"><button data-close class="close" data-label="close"><i data-icon="close"></i></button><button data-step="-1" data-label="prev"><i data-icon="prev"></i></button><figure><img id="full" alt=""><button hidden id="retry" data-t="reload"></button><figcaption aria-live="polite"></figcaption></figure><button data-step="1" data-label="next"><i data-icon="next"></i></button></dialog>
+</body></html>
